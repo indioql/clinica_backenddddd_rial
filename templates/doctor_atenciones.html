@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block titulo %}Mis Atenciones{% endblock %}
+
+{% block contenido %}
+<h2>Mis Atenciones</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Paciente</th>
+            <th>Descripción</th>
+            <th>Diagnóstico</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for atencion in atenciones %}
+        <tr>
+            <td>{{ atencion.paciente.usuario.get_full_name }}</td>
+            <td>{{ atencion.descripcion }}</td>
+            <td>{{ atencion.diagnostico }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

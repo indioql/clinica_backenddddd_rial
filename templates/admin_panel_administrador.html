@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Panel Administrador{% endblock %}
+
+{% block contenido %}
+<h2>Bienvenido, {{ user.get_full_name }}</h2>
+<p>Total Doctores: {{ total_doctores }}</p>
+<p>Total Pacientes: {{ total_pacientes }}</p>
+<p>Total Atenciones: {{ total_atenciones }}</p>
+{% endblock %}

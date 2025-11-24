@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Panel Paciente{% endblock %}
+
+{% block contenido %}
+<h2>Bienvenido, {{ user.get_full_name }}</h2>
+
+<p><strong>Total Atenciones:</strong> {{ total_atenciones }}</p>
+
+<h3>Atenciones recientes</h3>
+{% if atenciones_recientes %}
+<ul>
+    {% for atencion in atenciones_recientes %}
+    <li>
+        {{ atencion.fecha|date:"d de F Y \\a \\l\\a H:i" }} - Dr. {{ atencion.doctor.usuario.get_full_name }}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No hay atenciones recientes.</p>
+{% endif %}
+{% endblock %}

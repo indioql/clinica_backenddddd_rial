@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Lista de Atenciones{% endblock %}
+
+{% block contenido %}
+<h2>Atenciones</h2>
+<a href="{% url 'crear_atencion' %}" class="btn">Crear Atención</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Paciente</th>
+            <th>Doctor</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for atencion in atenciones %}
+        <tr>
+            <td>{{ atencion.paciente.usuario.get_full_name }}</td>
+            <td>{{ atencion.doctor.usuario.get_full_name }}</td>
+            <td>{{ atencion.fecha|date:"d/m/Y H:i" }}</td>
+            <td>
+                <a href="{% url 'editar_atencion' atencion.pk %}">Editar</a> |
+                <a href="{% url 'eliminar_atencion' atencion.pk %}">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">No hay atenciones registradas.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

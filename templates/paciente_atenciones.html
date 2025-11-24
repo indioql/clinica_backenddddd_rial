@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mis Atenciones{% endblock %}
+
+{% block contenido %}
+<h2>Mis Atenciones</h2>
+
+{% if atenciones %}
+<ul>
+    {% for atencion in atenciones %}
+    <li>
+        {{ atencion.fecha|date:"d de F Y \\a \\l\\a H:i" }} - Dr. {{ atencion.doctor.usuario.get_full_name }}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No tienes atenciones registradas.</p>
+{% endif %}
+
+{% endblock %}

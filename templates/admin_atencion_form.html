@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Formulario Atención{% endblock %}
+
+{% block contenido %}
+<h2>{% if object %}Editar{% else %}Crear{% endif %} Atención</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+</form>
+{% endblock %}
